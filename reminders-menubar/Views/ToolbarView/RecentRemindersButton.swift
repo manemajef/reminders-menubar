@@ -18,5 +18,5 @@ struct RecentRemindersButton: View {
 
 #Preview {
     RecentRemindersButton()
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

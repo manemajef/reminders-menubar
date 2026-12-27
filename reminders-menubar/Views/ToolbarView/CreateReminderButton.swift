@@ -47,6 +47,5 @@ struct CreateReminderButton: View {
 
 #Preview {
     CreateReminderButton()
-        .environmentObject(RemindersData())
-        .environmentObject(NewReminderTypingCoordinator())
+        .previewEnvironment()
 }

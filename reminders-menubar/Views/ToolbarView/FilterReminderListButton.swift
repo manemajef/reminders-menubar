@@ -45,5 +45,5 @@ private struct PanelAnchorView: NSViewRepresentable {
 
 #Preview {
     FilterReminderListButton()
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

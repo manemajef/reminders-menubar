@@ -8,9 +8,18 @@ class RemindersService {
         // This prevents others from using the default '()' initializer for this class.
     }
     
+    #if DEBUG
+    private let eventStore = MockReminders.makeEventStore()
+    #else
     private let eventStore = EKEventStore()
+    #endif
     
     var isAuthorized: Bool {
+        #if DEBUG
+        if MockReminders.isEnabled {
+            return true
+        }
+        #endif
         if #available(macOS 14.0, *) {
             return EKEventStore.authorizationStatus(for: .reminder) == .fullAccess
         } else {
@@ -184,6 +193,13 @@ class RemindersService {
     }
 
     func save(reminder: EKReminder, tags: [Tag], isFlagged: Bool, isUrgent: Bool) {
+        #if DEBUG
+        if MockReminders.isEnabled {
+            reminder.updateMockDetails(tags: tags, isFlagged: isFlagged, isUrgent: isUrgent)
+            save(reminder: reminder)
+            return
+        }
+        #endif
         save(reminder: reminder)
         reminder.updateTags(tags)
         if #available(macOS 26, *) {

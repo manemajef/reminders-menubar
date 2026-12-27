@@ -32,6 +32,5 @@ struct ToolbarView: View {
 
 #Preview {
     ToolbarView()
-        .environmentObject(RemindersData())
-        .environmentObject(NewReminderTypingCoordinator())
+        .previewEnvironment()
 }

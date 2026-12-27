@@ -146,6 +146,10 @@
 		96A54A6D29A3B1A90060403F /* String+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A54A6C29A3B1A90060403F /* String+Extensions.swift */; };
 		B55D54F82F37DF4E002DE761 /* ReminderCopyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B55D54F72F37DF4E002DE761 /* ReminderCopyService.swift */; };
 		B55D54FE2F37E4E5002DE761 /* PopoverResizeHandleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B55D54FD2F37E4E5002DE761 /* PopoverResizeHandleView.swift */; };
+		71D0C0A03010000000000B01 /* MockReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A01 /* MockReminders.swift */; };
+		71D0C0A03010000000000B02 /* MockReminders+Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A02 /* MockReminders+Sample.swift */; };
+		71D0C0A03010000000000B03 /* MockEventStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A03 /* MockEventStore.swift */; };
+		71D0C0A03010000000000B04 /* PreviewEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A04 /* PreviewEnvironment.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -304,6 +308,10 @@
 		96A54A6C29A3B1A90060403F /* String+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extensions.swift"; sourceTree = "<group>"; };
 		B55D54F72F37DF4E002DE761 /* ReminderCopyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderCopyService.swift; sourceTree = "<group>"; };
 		B55D54FD2F37E4E5002DE761 /* PopoverResizeHandleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverResizeHandleView.swift; sourceTree = "<group>"; };
+		71D0C0A03010000000000A01 /* MockReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockReminders.swift; sourceTree = "<group>"; };
+		71D0C0A03010000000000A02 /* MockReminders+Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockReminders+Sample.swift"; sourceTree = "<group>"; };
+		71D0C0A03010000000000A03 /* MockEventStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockEventStore.swift; sourceTree = "<group>"; };
+		71D0C0A03010000000000A04 /* PreviewEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewEnvironment.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -442,6 +450,7 @@
 				713F234324C130AE00FF0BEC /* Models */,
 				7115461724C0C273007781E2 /* Services */,
 				7115461124C0AC74007781E2 /* Views */,
+				71D0C0A03010000000000C01 /* Mocks */,
 				7192EF37265DF2EE00B51F02 /* Resources */,
 				712C32B324BF939100AC75E2 /* AppDelegate.swift */,
 				71D6B97F28E25B9F0004EEBB /* AppCommands.swift */,
@@ -453,6 +462,17 @@
 				712C32B924BF939200AC75E2 /* Preview Content */,
 			);
 			path = "reminders-menubar";
+			sourceTree = "<group>";
+		};
+		71D0C0A03010000000000C01 /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				71D0C0A03010000000000A01 /* MockReminders.swift */,
+				71D0C0A03010000000000A02 /* MockReminders+Sample.swift */,
+				71D0C0A03010000000000A03 /* MockEventStore.swift */,
+				71D0C0A03010000000000A04 /* PreviewEnvironment.swift */,
+			);
+			path = Mocks;
 			sourceTree = "<group>";
 		};
 		712C32B924BF939200AC75E2 /* Preview Content */ = {
@@ -878,6 +898,10 @@
 				719A36E42F52C04100C93474 /* NSCursor+Extensions.swift in Sources */,
 				71F5A0012F5C8A0000D1E2F3 /* NSApplication+Extensions.swift in Sources */,
 				71ED5D6B290B6B3C00626185 /* RmbReminder.swift in Sources */,
+				71D0C0A03010000000000B01 /* MockReminders.swift in Sources */,
+				71D0C0A03010000000000B02 /* MockReminders+Sample.swift in Sources */,
+				71D0C0A03010000000000B03 /* MockEventStore.swift in Sources */,
+				71D0C0A03010000000000B04 /* PreviewEnvironment.swift in Sources */,
 				71EE0001308A000100000001 /* ReminderExternalLinks.swift in Sources */,
 				71TAG001FA50000100000001 /* Tag.swift in Sources */,
 				7156444226031CA9005E81FD /* Array+Extension.swift in Sources */,

@@ -290,5 +290,5 @@ struct ReminderItemView: View {
     let reminderItem = ReminderItem(for: reminder)
 
     ReminderItemView(reminderItem: reminderItem)
-        .environmentObject(CopyShortcutCoordinator())
+        .previewEnvironment()
 }

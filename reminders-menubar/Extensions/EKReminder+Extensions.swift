@@ -187,6 +187,11 @@ extension EKReminder {
     }
 
     private var reminderBackingObject: AnyObject? {
+        #if DEBUG
+        if let mockDetails {
+            return mockDetails
+        }
+        #endif
         guard let backingObject = performPrivateSelector("backingObject", on: self) else {
             return nil
         }

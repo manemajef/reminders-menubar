@@ -19,5 +19,5 @@ struct SearchRemindersButton: View {
 
 #Preview {
     SearchRemindersButton()
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

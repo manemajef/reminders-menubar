@@ -91,7 +91,9 @@ private struct UpcomingReminderGroupView: View {
 }
 
 #Preview {
-    UpcomingRemindersContent()
-        .environmentObject(RemindersData())
-        .environmentObject(CopyShortcutCoordinator())
+    List {
+        UpcomingRemindersContent()
+    }
+    .frame(width: 340, height: 460)
+    .previewEnvironment()
 }
