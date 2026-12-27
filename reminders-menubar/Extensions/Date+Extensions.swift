@@ -67,6 +67,20 @@ extension Date {
         return dateDescription(withTime: showTimeDescription, relativeFormatting: false)
     }
 
+    var agendaDayDescription: String {
+        let daysFromToday = Calendar.current.daysBetween(Date(), and: self)
+        if daysFromToday == 0 || daysFromToday == 1 {
+            return relativeDateDescription(withTime: false)
+        }
+
+        let locale = rmbDateTimeFormattedLocale()
+        let template = isThisYear ? "EEEdMMM" : "EEEdMMMy"
+        let dateFormatter = DateFormatter()
+        dateFormatter.locale = locale
+        dateFormatter.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: locale)
+        return dateFormatter.string(from: self)
+    }
+
     private func dateDescription(withTime showTimeDescription: Bool, relativeFormatting: Bool) -> String {
         let locale = rmbDateTimeFormattedLocale()
         let dateFormatter = DateFormatter()

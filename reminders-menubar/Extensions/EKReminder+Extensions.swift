@@ -72,6 +72,34 @@ extension EKReminder {
         }
     }
     
+    /// Moves the reminder to another day, keeping its time and shifting its alarms by the same number of days.
+    /// Relative and location-based alarms are left untouched. A reminder without a date becomes an all-day reminder.
+    func moveDueDate(toDayOf day: Date) {
+        guard let currentDate = dueDateComponents?.date else {
+            addDueDateAndAlarm(for: day, withTime: false)
+            return
+        }
+
+        let calendar = Calendar.current
+        let daysToMove = calendar.daysBetween(currentDate, and: day)
+        guard daysToMove != 0,
+              let newDate = calendar.date(byAdding: .day, value: daysToMove, to: currentDate) else {
+            return
+        }
+
+        let alarmsToMove = (alarms ?? []).filter { $0.absoluteDate != nil && $0.structuredLocation == nil }
+        dueDateComponents = newDate.dateComponents(withTime: hasTime)
+
+        for alarm in alarmsToMove {
+            guard let alarmDate = alarm.absoluteDate,
+                  let newAlarmDate = calendar.date(byAdding: .day, value: daysToMove, to: alarmDate) else {
+                continue
+            }
+            removeAlarm(alarm)
+            addAlarm(EKAlarm(absoluteDate: newAlarmDate))
+        }
+    }
+
     // MARK: - Private API access
 
     // NOTE: This is a workaround to access the URL saved in a reminder.

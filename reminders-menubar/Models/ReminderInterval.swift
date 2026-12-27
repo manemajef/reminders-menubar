@@ -18,7 +18,7 @@ enum ReminderInterval: String, Codable, CaseIterable {
         case .month:
             return rmbLocalized(.upcomingRemindersInAMonthSectionTitle)
         case .all:
-            return rmbLocalized(.upcomingRemindersScheduledSectionTitle)
+            return rmbLocalized(.upcomingRemindersButton)
         }
     }
 

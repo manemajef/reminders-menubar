@@ -11,6 +11,7 @@
 		71059DAB25CA5244001F3063 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71059DAA25CA5244001F3063 /* AppDelegate.swift */; };
 		71059DE125CA5C86001F3063 /* Reminders MenuBar Launcher.app in CopyFiles */ = {isa = PBXBuildFile; fileRef = 71059DA825CA5244001F3063 /* Reminders MenuBar Launcher.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		710980D22600419F001F69B2 /* UpcomingRemindersContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710980D12600419F001F69B2 /* UpcomingRemindersContent.swift */; };
+		71DA7A023001000100000002 /* ReminderDragAndDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A023001000100000001 /* ReminderDragAndDrop.swift */; };
 		71103A5A304C968400E4CEC2 /* PlaceholderNSTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71103A59304C967F00E4CEC2 /* PlaceholderNSTextView.swift */; };
 		7113A2822F724A7500474582 /* CreateReminderButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7113A2812F724A7500474582 /* CreateReminderButton.swift */; };
 		7115461324C0ADCB007781E2 /* ReminderItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7115461224C0ADCB007781E2 /* ReminderItemView.swift */; };
@@ -89,6 +90,7 @@
 		71C0B00A2F70A00500000005 /* ReminderFlagUrgentEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0B0092F70A00500000005 /* ReminderFlagUrgentEditView.swift */; };
 		71C0D002E1700002A8000002 /* MenuBarPreviewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0D001E1700001A8000001 /* MenuBarPreviewService.swift */; };
 		71C7A1002FABC00100000002 /* ReminderItemTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C7A1002FABC00100000001 /* ReminderItemTree.swift */; };
+		71DA7A013001000100000002 /* UpcomingReminderGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A013001000100000001 /* UpcomingReminderGroup.swift */; };
 		71CAF8432A3444EA003160FF /* CalendarParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CAF8422A3444EA003160FF /* CalendarParser.swift */; };
 		71CC00022FA6000200000001 /* CopyShortcutCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CC00012FA6000100000001 /* CopyShortcutCoordinator.swift */; };
 		71CC00042FA6000400000002 /* SettingsCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CC00032FA6000300000002 /* SettingsCoordinator.swift */; };
@@ -166,6 +168,7 @@
 		71059DB625CA5245001F3063 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		71059DB725CA5245001F3063 /* reminders_menubar_launcher.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = reminders_menubar_launcher.entitlements; sourceTree = "<group>"; };
 		710980D12600419F001F69B2 /* UpcomingRemindersContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingRemindersContent.swift; sourceTree = "<group>"; };
+		71DA7A023001000100000001 /* ReminderDragAndDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderDragAndDrop.swift; sourceTree = "<group>"; };
 		71103A59304C967F00E4CEC2 /* PlaceholderNSTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderNSTextView.swift; sourceTree = "<group>"; };
 		7113A2812F724A7500474582 /* CreateReminderButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateReminderButton.swift; sourceTree = "<group>"; };
 		7115461224C0ADCB007781E2 /* ReminderItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderItemView.swift; sourceTree = "<group>"; };
@@ -245,6 +248,7 @@
 		71C0B0092F70A00500000005 /* ReminderFlagUrgentEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderFlagUrgentEditView.swift; sourceTree = "<group>"; };
 		71C0D001E1700001A8000001 /* MenuBarPreviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPreviewService.swift; sourceTree = "<group>"; };
 		71C7A1002FABC00100000001 /* ReminderItemTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderItemTree.swift; sourceTree = "<group>"; };
+		71DA7A013001000100000001 /* UpcomingReminderGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingReminderGroup.swift; sourceTree = "<group>"; };
 		71CAF8422A3444EA003160FF /* CalendarParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarParser.swift; sourceTree = "<group>"; };
 		71CC00012FA6000100000001 /* CopyShortcutCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyShortcutCoordinator.swift; sourceTree = "<group>"; };
 		71CC00032FA6000300000002 /* SettingsCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCoordinator.swift; sourceTree = "<group>"; };
@@ -465,6 +469,7 @@
 				71RL00002FA9000100000001 /* ReminderList */,
 				716CAFEF2AC28E5500EEB1DB /* ReminderItem.swift */,
 				71C7A1002FABC00100000001 /* ReminderItemTree.swift */,
+				71DA7A013001000100000001 /* UpcomingReminderGroup.swift */,
 				7172A74724C776E6001F96F1 /* RemindersData.swift */,
 				7102422F25F55D5600451D15 /* ReminderInterval.swift */,
 				71564447260324FA005E81FD /* PrioritizedReminders.swift */,
@@ -559,6 +564,7 @@
 			isa = PBXGroup;
 			children = (
 				710980D12600419F001F69B2 /* UpcomingRemindersContent.swift */,
+				71DA7A023001000100000001 /* ReminderDragAndDrop.swift */,
 			);
 			path = UpcomingRemindersView;
 			sourceTree = "<group>";
@@ -842,6 +848,7 @@
 				71A000012F61000100000001 /* RmbSortingOrder.swift in Sources */,
 				71A0823293046B8C43603367 /* RmbKeyCode.swift in Sources */,
 				710980D22600419F001F69B2 /* UpcomingRemindersContent.swift in Sources */,
+				71DA7A023001000100000002 /* ReminderDragAndDrop.swift in Sources */,
 				713F234524C130D400FF0BEC /* CalendarReminderList.swift in Sources */,
 				71TA00012FA8000100000001 /* TagReminderList.swift in Sources */,
 				71FS00012FA8000100000001 /* ReminderListSection.swift in Sources */,
@@ -882,6 +889,7 @@
 				71D2624D2F5A1B0200C8A33E /* LaunchAtLoginService.swift in Sources */,
 				716CAFF02AC28E5500EEB1DB /* ReminderItem.swift in Sources */,
 				71C7A1002FABC00100000002 /* ReminderItemTree.swift in Sources */,
+				71DA7A013001000100000002 /* UpcomingReminderGroup.swift in Sources */,
 				71B0CA022FA4000100000C01 /* CopyProperty.swift in Sources */,
 				71D2623C2F57935F0073C0FD /* SettingsView.swift in Sources */,
 				71F36AA029C3E79E0099D337 /* Color+Extensions.swift in Sources */,

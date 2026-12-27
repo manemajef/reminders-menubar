@@ -114,7 +114,7 @@ class UserPreferences: ObservableObject {
     @Published var upcomingRemindersInterval: ReminderInterval = {
         guard let intervalData = defaults.data(forKey: PreferencesKeys.upcomingRemindersInterval),
               let interval = try? JSONDecoder().decode(ReminderInterval.self, from: intervalData) else {
-            return .today
+            return .all
         }
         return interval
     }() {

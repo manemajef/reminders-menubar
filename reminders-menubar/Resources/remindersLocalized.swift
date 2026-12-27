@@ -100,6 +100,8 @@ enum RemindersMenuBarLocalizedKeys: String {
     case upcomingRemindersInAWeekSectionTitle
     case upcomingRemindersInAMonthSectionTitle
     case upcomingRemindersScheduledSectionTitle
+    case upcomingRemindersOverdueGroupTitle
+    case upcomingRemindersNoDateGroupTitle
     case upcomingRemindersFilterByCalendarEnabledHelp // swiftlint:disable:this identifier_name
     case filterUpcomingRemindersByCalendarOption // swiftlint:disable:this identifier_name
     case appNoRemindersAccessAlertMessage

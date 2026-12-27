@@ -69,9 +69,7 @@ struct ReminderChangeDueDateOptionMenu: View {
                     get: { option == scheduleOptionSelected },
                     set: { _ in
                         let date = option.newDate(for: reminderDate ?? Date())
-                        let hasTime = reminder.hasTime
-                        reminder.removeDueDateAndAlarms()
-                        reminder.addDueDateAndAlarm(for: date, withTime: hasTime)
+                        reminder.moveDueDate(toDayOf: date)
                         RemindersService.shared.save(reminder: reminder)
                     }
                 )) {

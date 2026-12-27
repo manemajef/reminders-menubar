@@ -60,7 +60,7 @@ class RemindersData: ObservableObject {
         .sink { [weak self] _ in
             Task {
                 guard let self else { return }
-                self.upcomingReminders = await self.getUpcomingReminders()
+                await self.refreshUpcomingReminders()
             }
         }
         .store(in: &cancellationTokens)
@@ -148,6 +148,16 @@ class RemindersData: ObservableObject {
     @Published var availableTags: [Tag] = []
 
     @Published var upcomingReminders: [ReminderItem] = []
+
+    @Published private var undatedReminders: [ReminderItem] = []
+
+    var upcomingReminderGroups: [UpcomingReminderGroup] {
+        UpcomingReminderGroup.groups(
+            datedReminders: upcomingReminders,
+            undatedReminders: undatedReminders,
+            interval: UserPreferences.shared.upcomingRemindersInterval
+        )
+    }
 
     @Published private var filteredCalendarReminderLists: [CalendarReminderList] = []
 
@@ -289,7 +299,7 @@ class RemindersData: ObservableObject {
         // Fetch reminder data with validated filters
         self.filteredCalendarReminderLists =
             await RemindersService.shared.getReminders(of: self.calendarIdentifiersFilter)
-        self.upcomingReminders = await getUpcomingReminders()
+        await refreshUpcomingReminders()
         self.filteredTagReminderLists = await getTagReminders()
 
         // Update menu bar
@@ -302,15 +312,41 @@ class RemindersData: ObservableObject {
         }
     }
     
-    private func getUpcomingReminders() async -> [ReminderItem] {
+    private func refreshUpcomingReminders() async {
+        let interval = UserPreferences.shared.upcomingRemindersInterval
         let calendarFilter = UserPreferences.shared.filterUpcomingRemindersByCalendar
             ? self.calendarIdentifiersFilter
             : nil
 
-        return await RemindersService.shared.getUpcomingReminders(
-            UserPreferences.shared.upcomingRemindersInterval,
-            for: calendarFilter
-        )
+        let datedReminders = await RemindersService.shared.getUpcomingReminders(interval, for: calendarFilter)
+        let undatedReminders = interval == .all
+            ? await RemindersService.shared.getUndatedReminders(for: calendarFilter)
+            : []
+
+        self.upcomingReminders = datedReminders
+        self.undatedReminders = undatedReminders
+    }
+
+    func moveUpcomingReminder(withId reminderId: String, to groupKind: UpcomingReminderGroup.Kind) {
+        let reminderItem = (upcomingReminders + undatedReminders).first(where: { $0.id == reminderId })
+        guard let reminder = reminderItem?.reminder else { return }
+
+        switch groupKind {
+        case .overdue:
+            return
+        case .day(let day):
+            reminder.moveDueDate(toDayOf: day)
+        case .undated:
+            // NOTE: A recurring reminder needs a due date, so it can't be moved to the undated group.
+            guard reminder.hasDueDate, !reminder.hasRecurrenceRules else { return }
+            reminder.removeDueDateAndAlarms()
+        }
+
+        guard reminder.hasChanges else { return }
+        RemindersService.shared.save(reminder: reminder)
+        Task {
+            await refreshUpcomingReminders()
+        }
     }
 
     private func getTagReminders() async -> [TagReminderList] {
@@ -374,5 +410,6 @@ class RemindersData: ObservableObject {
         }
 
         upcomingReminders = upcomingReminders.filter { !idsToRemove.contains($0.id) }
+        undatedReminders = undatedReminders.filter { !idsToRemove.contains($0.id) }
     }
 }

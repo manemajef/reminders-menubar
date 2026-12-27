@@ -38,6 +38,19 @@
 	<false/>
 	<key>NSSupportsSuddenTermination</key>
 	<true/>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>br.com.damascenorafael.reminders-menubar.reminder-id</string>
+			<key>UTTypeDescription</key>
+			<string>Reminder identifier</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+		</dict>
+	</array>
 	<key>SUFeedURL</key>
 	<string>https://raw.githubusercontent.com/DamascenoRafael/reminders-menubar/master/appcast.xml</string>
 	<key>SUPublicEDKey</key>
