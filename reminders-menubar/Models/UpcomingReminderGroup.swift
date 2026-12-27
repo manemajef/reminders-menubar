@@ -24,7 +24,8 @@ struct UpcomingReminderGroup: Identifiable, Equatable {
     }
 
     /// Groups reminders by due day. Expects `datedReminders` to be sorted by due date.
-    /// Today and tomorrow are included even when empty (if the interval covers them), so reminders can be dropped there.
+    /// Today and tomorrow are included even when empty (if the interval covers them),
+    /// so reminders can be dropped there.
     static func groups(
         datedReminders: [ReminderItem],
         undatedReminders: [ReminderItem],

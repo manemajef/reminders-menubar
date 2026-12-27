@@ -103,9 +103,9 @@ struct ReminderItemView: View {
             .opacity(isPendingCompletion || reminderItem.reminder.isCompleted ? 0.6 : 1.0)
             .animation(.easeInOut(duration: 0.15), value: isPendingCompletion)
             .allowsHitTesting(!isPendingCompletion && !appHasPopoverOpen.wrappedValue)
-            .onTapGesture {
+            .modifier(DragFriendlyTapModifier {
                 showingEditPopover = true
-            }
+            })
         }
         .onHover { isHovered in
             reminderItemIsHovered = isHovered
@@ -270,6 +270,24 @@ struct ReminderItemView: View {
         let work = DispatchWorkItem { showingCopiedToast = false }
         copiedToastDismissWork = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
+    }
+}
+
+/// Handles taps with a button, because inside a `List` an `onTapGesture` prevents `onDrag` from starting.
+private struct DragFriendlyTapModifier: ViewModifier {
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        Button(action: action) {
+            content
+        }
+        .buttonStyle(UnstyledButtonStyle())
+    }
+
+    private struct UnstyledButtonStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+        }
     }
 }
 
