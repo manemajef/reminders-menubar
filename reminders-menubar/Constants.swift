@@ -12,8 +12,14 @@ enum AppConstants {
     }()
     
     static let appName = "Reminders MenuBar"
+    #if DEBUG
+    // Must match the Debug bundle identifiers in the project, so the dev build never touches the installed app.
+    static let mainBundleId = "com.manemajef.reminders-menubar.dev"
+    static let launcherBundleId = "com.manemajef.reminders-menubar.dev-launcher"
+    #else
     static let mainBundleId = "br.com.damascenorafael.reminders-menubar"
     static let launcherBundleId = "br.com.damascenorafael.reminders-menubar-launcher"
+    #endif
 }
 
 enum GithubConstants {

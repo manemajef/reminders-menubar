@@ -20,6 +20,11 @@ final class SparkleUpdateController: NSObject, ObservableObject, SPUUpdaterDeleg
             updaterDelegate: self,
             userDriverDelegate: self
         )
+
+        #if DEBUG
+        // An update would replace the dev build with the official app.
+        sparkleUpdater.updater.automaticallyChecksForUpdates = false
+        #endif
     }
 
     func checkForUpdates() {
