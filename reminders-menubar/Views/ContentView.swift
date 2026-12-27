@@ -252,5 +252,6 @@ struct ListSectionModifier: ViewModifier {
 #Preview {
     ContentView()
         .environmentObject(RemindersData())
+        .environmentObject(CopyShortcutCoordinator())
         .environmentObject(NewReminderTypingCoordinator())
 }
