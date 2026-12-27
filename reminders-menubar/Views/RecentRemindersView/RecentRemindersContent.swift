@@ -41,7 +41,9 @@ struct RecentRemindersContent: View {
 }
 
 #Preview {
-    RecentRemindersContent()
-        .environmentObject(RemindersData())
-        .environmentObject(CopyShortcutCoordinator())
+    List {
+        RecentRemindersContent()
+    }
+    .frame(width: 340, height: 460)
+    .previewEnvironment(.recent)
 }

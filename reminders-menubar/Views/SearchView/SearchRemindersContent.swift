@@ -43,7 +43,9 @@ struct SearchRemindersContent: View {
 }
 
 #Preview {
-    SearchRemindersContent()
-        .environmentObject(RemindersData())
-        .environmentObject(CopyShortcutCoordinator())
+    List {
+        SearchRemindersContent()
+    }
+    .frame(width: 340, height: 460)
+    .previewEnvironment(.search)
 }

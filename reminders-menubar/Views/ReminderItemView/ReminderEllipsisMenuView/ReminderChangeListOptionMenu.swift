@@ -49,5 +49,5 @@ struct ReminderChangeListOptionMenu: View {
     }
 
     ReminderChangeListOptionMenu(reminder: reminder, reminderHasChildren: false)
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

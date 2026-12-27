@@ -1,3 +1,4 @@
+import EventKit
 import SwiftUI
 
 struct FilterPanelContentView: View {
@@ -39,12 +40,17 @@ struct FilterPanelContentView: View {
                 text: ColoredDotTitle.text(calendar.title, color: Color(calendar.color)),
                 isSelected: isSelected
             ) {
-                if let index = remindersData.calendarIdentifiersFilter.firstIndex(of: calendar.calendarIdentifier) {
-                    remindersData.calendarIdentifiersFilter.remove(at: index)
-                } else {
-                    remindersData.calendarIdentifiersFilter.append(calendar.calendarIdentifier)
-                }
+                toggleFilter(calendar)
             }
+        }
+    }
+
+    // NOTE: Kept out of the view builder, where Xcode previews can fail to compile it.
+    private func toggleFilter(_ calendar: EKCalendar) {
+        if let index = remindersData.calendarIdentifiersFilter.firstIndex(of: calendar.calendarIdentifier) {
+            remindersData.calendarIdentifiersFilter.remove(at: index)
+        } else {
+            remindersData.calendarIdentifiersFilter.append(calendar.calendarIdentifier)
         }
     }
 
@@ -57,12 +63,16 @@ struct FilterPanelContentView: View {
                 text: ColoredDotTitle.text(tag.name, color: Color.rmbColor(.tagHighlight), prefix: "#"),
                 isSelected: isSelected
             ) {
-                if let index = remindersData.tagsFilter.firstIndex(of: tag) {
-                    remindersData.tagsFilter.remove(at: index)
-                } else {
-                    remindersData.tagsFilter.append(tag)
-                }
+                toggleFilter(tag)
             }
+        }
+    }
+
+    private func toggleFilter(_ tag: Tag) {
+        if let index = remindersData.tagsFilter.firstIndex(of: tag) {
+            remindersData.tagsFilter.remove(at: index)
+        } else {
+            remindersData.tagsFilter.append(tag)
         }
     }
 }
@@ -225,5 +235,5 @@ private struct MenuSeparator: View {
 
 #Preview {
     FilterPanelContentView()
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

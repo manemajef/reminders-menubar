@@ -59,6 +59,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         AppDelegate.shared = self
+        #if DEBUG
+        if MockReminders.exportIfRequested() {
+            return
+        }
+        if MockReminders.isPreview {
+            PreviewScreen.loadAll()
+        }
+        #endif
         LaunchAtLoginService.shared.migrateIfNeeded()
 
         configurePopover()

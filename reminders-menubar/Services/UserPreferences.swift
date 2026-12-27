@@ -61,7 +61,11 @@ class UserPreferences: ObservableObject {
         }
     }
     
+    #if DEBUG
+    private static let defaults = MockReminders.isEnabled ? MockReminders.defaults : UserDefaults.standard
+    #else
     private static let defaults = UserDefaults.standard
+    #endif
     
     @Published var reminderMenuBarIcon: RmbIcon = {
         guard let menuBarIconString = defaults.string(forKey: PreferencesKeys.reminderMenuBarIcon) else {

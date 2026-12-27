@@ -35,5 +35,5 @@ struct ReminderListEditView: View {
         return calendar
     }
     ReminderListEditView(selection: .constant(calendar))
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

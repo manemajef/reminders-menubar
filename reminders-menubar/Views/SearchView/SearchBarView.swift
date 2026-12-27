@@ -71,5 +71,5 @@ private struct FocusableTextField: NSViewRepresentable {
 
 #Preview {
     SearchBarView()
-        .environmentObject(RemindersData())
+        .previewEnvironment()
 }

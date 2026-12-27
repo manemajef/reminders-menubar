@@ -398,8 +398,7 @@ struct ReminderEditView: View {
     ReminderEditView(
         isPresented: .constant(true)
     )
-    .environmentObject(RemindersData())
-    .environmentObject(NewReminderTypingCoordinator())
+    .previewEnvironment()
 }
 
 #Preview("Edit mode") {
@@ -422,8 +421,7 @@ struct ReminderEditView: View {
         reminder: reminder,
         reminderHasChildren: false
     )
-    .environmentObject(RemindersData())
-    .environmentObject(NewReminderTypingCoordinator())
+    .previewEnvironment()
 }
 
 // MARK: - Focus Coordinator

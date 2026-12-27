@@ -119,5 +119,5 @@ struct ReminderCompleteButton: View {
         ReminderCompleteButton(reminderItem: reminderItem, isPendingCompletion: .constant(true))
     }
     .frame(width: 100)
-    .environmentObject(RemindersData())
+    .previewEnvironment()
 }
