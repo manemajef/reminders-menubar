@@ -30,6 +30,9 @@ struct AgendaDaySection: View {
             isDropTargeted: !targetedRows.isEmpty,
             accessories: { EmptyView() }
         )
+        // Keeps the heading closer to its own rows than to the day before.
+        .padding(.top, 10)
+        .padding(.bottom, -6)
         .modifier(dropTarget(rowId: "header"))
     }
 

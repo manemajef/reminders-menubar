@@ -13,6 +13,10 @@ struct AgendaReminderRow: View {
     @State private var showingEditPopover = false
     @State private var showingRemoveAlert = false
 
+    private var isMenuVisible: Bool {
+        isHovered || showingEditPopover
+    }
+
     var body: some View {
         // The list may be missing while the reminder is being deleted.
         if reminderItem.reminder.calendar != nil {
@@ -34,18 +38,18 @@ struct AgendaReminderRow: View {
                 HStack(spacing: 4) {
                     titleText
                         .lineLimit(2)
-                    Spacer(minLength: 4)
+                    Spacer(minLength: showsDueDate ? 4 : AgendaRowLayout.menuWidth)
                     if showsDueDate {
                         dueDateText
+                            .opacity(isMenuVisible ? 0 : 1)
                     }
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(isPendingCompletion || appHasPopoverOpen.wrappedValue)
-
-            optionsMenu
         }
+        .overlay(optionsMenu, alignment: .trailing)
         .opacity(isPendingCompletion ? 0.6 : 1)
         .onDrag { NSItemProvider(reminderId: reminderItem.id) }
         .onHover { isHovered in
@@ -97,7 +101,7 @@ struct AgendaReminderRow: View {
             reminder: reminderItem.reminder,
             reminderHasChildren: reminderItem.hasChildren
         )
-        .opacity(isHovered || showingEditPopover ? 1 : 0)
+        .opacity(isMenuVisible ? 1 : 0)
         .popover(isPresented: $showingEditPopover, arrowEdge: .trailing) {
             ReminderEditView(
                 isPresented: $showingEditPopover,

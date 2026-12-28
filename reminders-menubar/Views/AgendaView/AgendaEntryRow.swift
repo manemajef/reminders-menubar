@@ -4,6 +4,8 @@ import SwiftUI
 enum AgendaRowLayout {
     static let spacing: CGFloat = 8
     static let markWidth: CGFloat = 14
+    /// Room for the options menu that appears on hover.
+    static let menuWidth: CGFloat = 22
 
     static var timeWidth: CGFloat {
         UserPreferences.shared.timeFormatIs24Hour ? 38 : 58
@@ -85,7 +87,7 @@ private struct AgendaEventRow: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .padding(.vertical, 1)
+        .padding(.vertical, 3)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
