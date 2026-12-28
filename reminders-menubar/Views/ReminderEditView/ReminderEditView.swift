@@ -14,7 +14,6 @@ struct ReminderEditView: View {
     @Binding var isPresented: Bool
 
     let mode: Mode
-    private var continuesDraft = false
     @State var rmbReminder: RmbReminder
 
     @StateObject private var focusCoordinator = ReminderEditFocusCoordinator()
@@ -60,15 +59,6 @@ struct ReminderEditView: View {
 
         _isPresented = isPresented
         _rmbReminder = State(initialValue: RmbReminder())
-    }
-
-    /// Continues a new reminder that was started elsewhere, keeping its list and date.
-    init(isPresented: Binding<Bool>, draft: RmbReminder) {
-        self.mode = .create
-        self.continuesDraft = true
-
-        _isPresented = isPresented
-        _rmbReminder = State(initialValue: draft)
     }
 
     var body: some View {
@@ -131,7 +121,7 @@ struct ReminderEditView: View {
         .padding()
         .modifier(RmbBackgroundModifier())
         .onAppear {
-            if case .create = mode, !continuesDraft {
+            if case .create = mode {
                 if let calendar = remindersData.calendarForSaving {
                     rmbReminder.userDidSetCalendar(calendar)
                 }

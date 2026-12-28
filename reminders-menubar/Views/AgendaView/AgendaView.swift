@@ -10,34 +10,24 @@ struct AgendaView: View {
     var body: some View {
         let days = agendaDays
 
-        VStack(spacing: 0) {
-            AgendaQuickAddField(model: model)
-            AgendaWeekStrip(model: model, reminders: remindersData.upcomingReminders)
+        List {
+            calendarAccessRow
 
-            Divider()
-                .padding(.horizontal, 14)
-
-            List {
-                calendarAccessRow
-
-                if model.isShowingToday, !overdueReminders.isEmpty {
-                    AgendaDaySection(day: nil, entries: overdueReminders.map { item in
-                        AgendaEntry(id: "overdue-\(item.id)", content: .reminder(item))
-                    })
-                }
-
-                ForEach(days) { day in
-                    AgendaDaySection(day: day.day, entries: day.entries)
-                }
-
-                ShowMoreRemindersButton {
-                    model.showMoreDays()
-                }
+            if !overdueReminders.isEmpty {
+                AgendaDaySection(day: nil, entries: overdueReminders.map { item in
+                    AgendaEntry(id: "overdue-\(item.id)", content: .reminder(item))
+                })
             }
-            .modifier(ReminderListModifier(animationValue: days))
-            // Starts at the top again when another day is picked.
-            .id(model.startDay)
+
+            ForEach(days) { day in
+                AgendaDaySection(day: day.day, entries: day.entries)
+            }
+
+            ShowMoreRemindersButton {
+                model.showMoreDays()
+            }
         }
+        .modifier(ReminderListModifier(animationValue: days))
         .onAppear { model.refreshEvents() }
         .onReceive(minuteTimer) { date in
             if AppDelegate.shared.popover.isShown {
@@ -56,7 +46,7 @@ struct AgendaView: View {
         .onReceive(
             NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)
         ) { _ in
-            model.showToday()
+            model.reset()
         }
         .onChange(of: userPreferences.showCalendarEventsInAgenda) { _ in
             model.refreshEvents()
@@ -72,27 +62,21 @@ struct AgendaView: View {
         }
     }
 
+    /// Today, tomorrow, and the later days that have something planned.
     private var agendaDays: [AgendaDay] {
         let calendar = Calendar.current
         let remindersByDay = Dictionary(grouping: remindersData.upcomingReminders) { item in
             calendar.startOfDay(for: item.reminder.dueDateComponents?.date ?? .distantPast)
         }
-        return model.visibleDays.map { day in
-            AgendaDay(
+        return model.visibleDays.enumerated().compactMap { index, day in
+            let agendaDay = AgendaDay(
                 day: day,
                 events: model.events,
                 reminders: remindersByDay[day, default: []],
-                draft: draftEntry(on: day),
                 now: model.now.isSameDay(as: day) ? model.now : nil
             )
+            return index < 2 || !agendaDay.entries.isEmpty ? agendaDay : nil
         }
-    }
-
-    private func draftEntry(on day: Date) -> AgendaEntry? {
-        let draft = model.draft
-        let title = model.draftTitle
-        guard draft.hasDueDate, draft.date.isSameDay(as: day), !title.isEmpty else { return nil }
-        return AgendaEntry(id: "draft", content: .draft(title: title), startDate: draft.hasTime ? draft.date : nil)
     }
 
     @ViewBuilder private var calendarAccessRow: some View {

@@ -71,10 +71,6 @@ extension Date {
         formatted(template: "jm")
     }
 
-    var monthDescription: String {
-        formatted(template: "MMMMy")
-    }
-
     /// "Today", "Tomorrow" or the name of the weekday.
     var agendaDayTitle: String {
         isTodayOrTomorrow ? relativeDateDescription(withTime: false) : formatted(template: "EEEE")

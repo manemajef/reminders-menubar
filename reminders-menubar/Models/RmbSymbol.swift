@@ -15,7 +15,6 @@ enum RmbSymbol {
     case checkmark
     case checkmarkCircleFill
     case chevronDown
-    case chevronLeft
     case chevronRight
     case chevronUp
     case circle
@@ -88,8 +87,6 @@ enum RmbSymbol {
             return "checkmark.circle.fill"
         case .chevronDown:
             return "chevron.down"
-        case .chevronLeft:
-            return "chevron.left"
         case .chevronRight:
             return "chevron.right"
         case .chevronUp:

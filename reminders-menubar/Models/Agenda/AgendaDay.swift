@@ -4,8 +4,6 @@ struct AgendaEntry: Identifiable, Equatable {
     enum Content: Equatable {
         case event(AgendaEvent)
         case reminder(ReminderItem)
-        /// The reminder being typed, shown where it will end up.
-        case draft(title: String)
         case now
     }
 
@@ -26,14 +24,12 @@ struct AgendaDay: Identifiable, Equatable {
         day: Date,
         events: [AgendaEvent],
         reminders: [ReminderItem],
-        draft: AgendaEntry? = nil,
         now: Date? = nil
     ) {
         self.day = day
 
         let entries = events.compactMap { Self.entry(for: $0, on: day) }
             + reminders.map(Self.entry(for:))
-            + [draft].compactMap { $0 }
         let allDayEntries = entries.filter { $0.startDate == nil }
         var timedEntries = entries.filter { $0.startDate != nil }
         if let now, !timedEntries.isEmpty {

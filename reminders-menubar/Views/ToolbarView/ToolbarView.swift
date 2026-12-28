@@ -6,24 +6,24 @@ struct ToolbarView: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            MainTabPicker()
+            CreateReminderButton()
+                .disabled(remindersData.availableCalendars.isEmpty)
 
-            // NOTE: The agenda has its own field for new reminders.
-            if userPreferences.selectedMainTab == .lists {
-                CreateReminderButton()
-                    .disabled(remindersData.availableCalendars.isEmpty)
-            }
+            MainTabPicker()
 
             Spacer()
             
             SearchRemindersButton()
                 .disabled(remindersData.availableCalendars.isEmpty)
 
-            RecentRemindersButton()
-                .disabled(remindersData.availableCalendars.isEmpty)
+            // NOTE: Recent reminders and the list filter belong to the lists, so the agenda leaves them out.
+            if userPreferences.selectedMainTab == .lists {
+                RecentRemindersButton()
+                    .disabled(remindersData.availableCalendars.isEmpty)
 
-            FilterReminderListButton()
-                .disabled(remindersData.availableCalendars.isEmpty)
+                FilterReminderListButton()
+                    .disabled(remindersData.availableCalendars.isEmpty)
+            }
 
             UpdateAvailableButton()
 

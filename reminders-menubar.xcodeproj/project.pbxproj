@@ -124,8 +124,6 @@
 		71DA7A030006000100000002 /* MainTabPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030006000100000001 /* MainTabPicker.swift */; };
 		71DA7A030007000100000002 /* DaySectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030007000100000001 /* DaySectionHeader.swift */; };
 		71DA7A030008000100000002 /* AgendaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030008000100000001 /* AgendaView.swift */; };
-		71DA7A030009000100000002 /* AgendaWeekStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030009000100000001 /* AgendaWeekStrip.swift */; };
-		71DA7A03000A000100000002 /* AgendaQuickAddField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000A000100000001 /* AgendaQuickAddField.swift */; };
 		71DA7A03000B000100000002 /* AgendaDaySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000B000100000001 /* AgendaDaySection.swift */; };
 		71DA7A03000C000100000002 /* AgendaEntryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000C000100000001 /* AgendaEntryRow.swift */; };
 		71DA7A03000D000100000002 /* AgendaReminderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000D000100000001 /* AgendaReminderRow.swift */; };
@@ -300,8 +298,6 @@
 		71DA7A030006000100000001 /* MainTabPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabPicker.swift; sourceTree = "<group>"; };
 		71DA7A030007000100000001 /* DaySectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySectionHeader.swift; sourceTree = "<group>"; };
 		71DA7A030008000100000001 /* AgendaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaView.swift; path = AgendaView/AgendaView.swift; sourceTree = "<group>"; };
-		71DA7A030009000100000001 /* AgendaWeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaWeekStrip.swift; path = AgendaView/AgendaWeekStrip.swift; sourceTree = "<group>"; };
-		71DA7A03000A000100000001 /* AgendaQuickAddField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaQuickAddField.swift; path = AgendaView/AgendaQuickAddField.swift; sourceTree = "<group>"; };
 		71DA7A03000B000100000001 /* AgendaDaySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaDaySection.swift; path = AgendaView/AgendaDaySection.swift; sourceTree = "<group>"; };
 		71DA7A03000C000100000001 /* AgendaEntryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaEntryRow.swift; path = AgendaView/AgendaEntryRow.swift; sourceTree = "<group>"; };
 		71DA7A03000D000100000001 /* AgendaReminderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaReminderRow.swift; path = AgendaView/AgendaReminderRow.swift; sourceTree = "<group>"; };
@@ -403,8 +399,6 @@
 				71DA7A03000D000100000001 /* AgendaReminderRow.swift */,
 				71DA7A03000C000100000001 /* AgendaEntryRow.swift */,
 				71DA7A03000B000100000001 /* AgendaDaySection.swift */,
-				71DA7A03000A000100000001 /* AgendaQuickAddField.swift */,
-				71DA7A030009000100000001 /* AgendaWeekStrip.swift */,
 				71DA7A030008000100000001 /* AgendaView.swift */,
 			);
 			path = Views;
@@ -927,8 +921,6 @@
 				71DA7A03000D000100000002 /* AgendaReminderRow.swift in Sources */,
 				71DA7A03000C000100000002 /* AgendaEntryRow.swift in Sources */,
 				71DA7A03000B000100000002 /* AgendaDaySection.swift in Sources */,
-				71DA7A03000A000100000002 /* AgendaQuickAddField.swift in Sources */,
-				71DA7A030009000100000002 /* AgendaWeekStrip.swift in Sources */,
 				71DA7A030008000100000002 /* AgendaView.swift in Sources */,
 				71A6583A2908B0DD006F3A50 /* ReminderEditView.swift in Sources */,
 				71C0B0022F70A00100000001 /* ReminderDateTimeEditView.swift in Sources */,

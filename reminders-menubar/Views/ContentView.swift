@@ -39,7 +39,7 @@ struct ContentView: View {
                 object: AppDelegate.shared.popover
             )
         ) { _ in
-            agendaModel.showToday()
+            agendaModel.reset()
             remindersData.showingSearch = false
             remindersData.showingRecentReminders = false
         }
@@ -83,13 +83,8 @@ struct ContentView: View {
         guard !remindersData.showingSearch,
               !remindersData.availableCalendars.isEmpty,
               popoverWindow.attachedSheet == nil || newReminderTypingCoordinator.isHandoffActive,
-              newReminderTypingCoordinator.isHandoffActive || !(popoverWindow.firstResponder is NSTextView),
               isTextInputEvent(event) else {
             return false
-        }
-        if userPreferences.selectedMainTab == .agenda {
-            // The field that receives the typed text is only visible in the agenda itself.
-            remindersData.showingRecentReminders = false
         }
         newReminderTypingCoordinator.enqueue(event)
         return true
@@ -105,10 +100,6 @@ struct ContentView: View {
         }
         if remindersData.showingRecentReminders {
             remindersData.showingRecentReminders = false
-            return true
-        }
-        if userPreferences.selectedMainTab == .agenda, agendaModel.hasDraftText {
-            agendaModel.resetDraft()
             return true
         }
 

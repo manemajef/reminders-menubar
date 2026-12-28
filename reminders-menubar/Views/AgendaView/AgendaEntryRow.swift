@@ -26,8 +26,6 @@ struct AgendaEntryRow: View {
             AgendaEventRow(event: event, startDate: entry.startDate, endDate: entry.endDate)
         case .reminder(let reminderItem):
             AgendaReminderRow(reminderItem: reminderItem, time: entry.startDate, showsDueDate: showsDueDate)
-        case .draft(let title):
-            AgendaDraftRow(title: title, time: entry.startDate)
         case .now:
             AgendaNowRow(time: entry.startDate ?? Date())
         }
@@ -58,13 +56,8 @@ private struct AgendaEventRow: View {
 
     var body: some View {
         HStack(spacing: AgendaRowLayout.spacing) {
-            VStack(alignment: .leading, spacing: 1) {
-                AgendaTimeLabel(text: startDate?.timeDescription ?? rmbLocalized(.agendaAllDay))
-                if let endDate {
-                    AgendaTimeLabel(text: endDate.timeDescription)
-                }
-            }
-            .foregroundColor(.secondary)
+            AgendaTimeLabel(text: startDate?.timeDescription ?? rmbLocalized(.agendaAllDay))
+                .foregroundColor(.secondary)
 
             RoundedRectangle(cornerRadius: 2)
                 .fill(event.color)
@@ -89,32 +82,13 @@ private struct AgendaEventRow: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(.vertical, 3)
         .contentShape(Rectangle())
+        .help(timeRange)
         .accessibilityElement(children: .combine)
+        .accessibilityHint(timeRange)
     }
-}
 
-// MARK: - Draft
-
-private struct AgendaDraftRow: View {
-    let title: String
-    let time: Date?
-
-    var body: some View {
-        HStack(spacing: AgendaRowLayout.spacing) {
-            AgendaTimeLabel(text: time?.timeDescription)
-            Circle()
-                .strokeBorder(Color.accentColor, lineWidth: 1.5)
-                .frame(width: AgendaRowLayout.markWidth, height: AgendaRowLayout.markWidth)
-            Text(title)
-                .lineLimit(2)
-            Spacer(minLength: 0)
-        }
-        .padding(.vertical, 4)
-        .background(
-            RoundedRectangle(cornerRadius: 6)
-                .fill(Color.accentColor.opacity(0.18))
-                .padding(.horizontal, -4)
-        )
+    private var timeRange: String {
+        [startDate, endDate].compactMap { $0?.timeDescription }.joined(separator: " – ")
     }
 }
 
