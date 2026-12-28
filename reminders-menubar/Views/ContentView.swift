@@ -251,5 +251,6 @@ struct ListSectionModifier: ViewModifier {
 
 #Preview {
     ContentView()
+        .frame(maxWidth: 300)
         .previewEnvironment()
 }

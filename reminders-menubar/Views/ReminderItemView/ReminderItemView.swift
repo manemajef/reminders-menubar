@@ -124,6 +124,8 @@ struct ReminderItemView: View {
         }
         .padding(.bottom, 2)
         .padding(.leading, reminderItem.isChild ? 22 : 0)
+        
+
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
             dateInvalidation = Date()
         }
@@ -306,7 +308,19 @@ private struct DragFriendlyTapModifier: ViewModifier {
         return reminder
     }
     let reminderItem = ReminderItem(for: reminder)
+    List {
+        ReminderItemView(reminderItem: reminderItem)
+            .previewEnvironment()
+        ReminderItemView(reminderItem: reminderItem)
+            .previewEnvironment()
+        ReminderItemView(reminderItem: reminderItem)
+            .previewEnvironment()
 
-    ReminderItemView(reminderItem: reminderItem)
-        .previewEnvironment()
+
+        
+    }
+    .listStyle(.sidebar)
+    
+    .frame(maxWidth: 350)
+   
 }

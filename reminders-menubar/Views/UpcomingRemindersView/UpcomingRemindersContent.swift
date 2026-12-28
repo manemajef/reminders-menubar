@@ -94,6 +94,7 @@ private struct UpcomingReminderGroupView: View {
     List {
         UpcomingRemindersContent()
     }
+    .listStyle(.sidebar)
     .frame(width: 340, height: 460)
     .previewEnvironment()
 }
