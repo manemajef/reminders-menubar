@@ -201,6 +201,18 @@ enum RemindersMenuBarLocalizedKeys: String {
     case showTagsBeforeCalendarsOption
     case filterTagRemindersByCalendarOption
     case tagRemindersFilterByCalendarEnabledHelp
+    case mainTabLists
+    case mainTabAgenda
+    case agendaNothingPlanned
+    case agendaAllDay
+    case agendaQuickAddPlaceholder
+    case agendaQuickAddButton
+    case agendaConnectCalendarButton
+    case agendaCalendarAccessDeniedButton
+    case agendaPreviousWeekHelp
+    case agendaNextWeekHelp
+    case agendaSettingsLabel
+    case agendaShowCalendarEventsOption
 }
 
 struct ReminderMenuBarLocale {
@@ -211,7 +223,13 @@ struct ReminderMenuBarLocale {
 func rmbLocalized(_ key: RemindersMenuBarLocalizedKeys, arguments: CVarArg...) -> String {
     let localizedBundle = rmbLocalizedBundle()
     let fallbackString = Bundle.main.localizedString(forKey: key.rawValue, value: nil, table: nil)
-    let localizedString = localizedBundle.localizedString(forKey: key.rawValue, value: fallbackString, table: nil)
+    var localizedString = localizedBundle.localizedString(forKey: key.rawValue, value: fallbackString, table: nil)
+    if localizedString == key.rawValue,
+       let englishPath = Bundle.main.path(forResource: "en", ofType: "lproj"),
+       let englishBundle = Bundle(path: englishPath) {
+        // NOTE: Texts that are not translated yet are shown in English.
+        localizedString = englishBundle.localizedString(forKey: key.rawValue, value: nil, table: nil)
+    }
     if arguments.isEmpty {
         return localizedString
     }

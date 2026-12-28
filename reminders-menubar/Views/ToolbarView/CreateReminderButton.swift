@@ -10,13 +10,7 @@ struct CreateReminderButton: View {
             showingCreateView = true
         } label: {
             ToolbarButtonLabel {
-                HStack {
-                    Image(rmbSymbol: .plus)
-                    Text(String("⌘N"))
-                        .foregroundColor(.secondary)
-                        .font(.footnote)
-                }
-                .padding(.trailing, 2)
+                Image(rmbSymbol: .plus)
             }
         }
         .keyboardShortcut("n", modifiers: .command)

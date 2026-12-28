@@ -7,6 +7,7 @@ struct ContentView: View {
     @ObservedObject var userPreferences = UserPreferences.shared
     @State private var appHasPopoverOpen = false
     @State private var keyMonitor: Any?
+    @StateObject private var agendaModel = AgendaModel()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,6 +19,8 @@ struct ContentView: View {
                 searchContent
             } else if remindersData.showingRecentReminders {
                 recentRemindersContent
+            } else if userPreferences.selectedMainTab == .agenda {
+                AgendaView(model: agendaModel)
             } else if userPreferences.atLeastOneFilterIsSelected {
                 filteredRemindersContent
             } else {
@@ -36,6 +39,7 @@ struct ContentView: View {
                 object: AppDelegate.shared.popover
             )
         ) { _ in
+            agendaModel.showToday()
             remindersData.showingSearch = false
             remindersData.showingRecentReminders = false
         }
@@ -79,8 +83,13 @@ struct ContentView: View {
         guard !remindersData.showingSearch,
               !remindersData.availableCalendars.isEmpty,
               popoverWindow.attachedSheet == nil || newReminderTypingCoordinator.isHandoffActive,
+              newReminderTypingCoordinator.isHandoffActive || !(popoverWindow.firstResponder is NSTextView),
               isTextInputEvent(event) else {
             return false
+        }
+        if userPreferences.selectedMainTab == .agenda {
+            // The field that receives the typed text is only visible in the agenda itself.
+            remindersData.showingRecentReminders = false
         }
         newReminderTypingCoordinator.enqueue(event)
         return true
@@ -96,6 +105,10 @@ struct ContentView: View {
         }
         if remindersData.showingRecentReminders {
             remindersData.showingRecentReminders = false
+            return true
+        }
+        if userPreferences.selectedMainTab == .agenda, agendaModel.hasDraftText {
+            agendaModel.resetDraft()
             return true
         }
 
@@ -165,21 +178,7 @@ struct ContentView: View {
     @ViewBuilder private var filteredRemindersContent: some View {
         List {
             if userPreferences.showUpcomingReminders {
-                Section(header: CalendarTitle(
-                    title: userPreferences.upcomingRemindersInterval.sectionTitle,
-                    color: .rmbColor(.upcomingSectionTitle),
-                    accessories: {
-                        if userPreferences.filterUpcomingRemindersByCalendar {
-                            CalendarTitleIndicator(
-                                symbol: .filterCircle,
-                                helpText: rmbLocalized(.upcomingRemindersFilterByCalendarEnabledHelp)
-                            )
-                        }
-                    }
-                )) {
-                    UpcomingRemindersContent()
-                }
-                .modifier(ListSectionModifier())
+                UpcomingRemindersContent()
             }
 
             ForEach(remindersData.orderedFilteredSections) { section in

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct FilterPanelContentView: View {
     @EnvironmentObject var remindersData: RemindersData
+    @ObservedObject private var userPreferences = UserPreferences.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -23,12 +24,12 @@ struct FilterPanelContentView: View {
     // MARK: - Upcoming Reminders
 
     private var upcomingRemindersRow: some View {
-        SubmenuParentRow(title: rmbLocalized(.upcomingRemindersButton))
-            .modifier(SubmenuHoverBehavior(onEnter: {
-                FilterPanelController.shared.showSubmenu(
-                    contentView: UpcomingSubmenuContent()
-                )
-            }))
+        MenuRow(
+            text: Text(rmbLocalized(.upcomingRemindersButton)),
+            isSelected: userPreferences.showUpcomingReminders
+        ) {
+            userPreferences.showUpcomingReminders.toggle()
+        }
     }
 
     // MARK: - Calendars
@@ -77,38 +78,6 @@ struct FilterPanelContentView: View {
     }
 }
 
-// MARK: - Upcoming Submenu Content
-
-private struct UpcomingSubmenuContent: View {
-    @ObservedObject private var userPreferences = UserPreferences.shared
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(ReminderInterval.allCases, id: \.self) { interval in
-                MenuRow(
-                    text: Text(interval.filterOption),
-                    isSelected: userPreferences.upcomingRemindersInterval == interval
-                        && userPreferences.showUpcomingReminders
-                ) {
-                    userPreferences.showUpcomingReminders = true
-                    userPreferences.upcomingRemindersInterval = interval
-                }
-            }
-
-            MenuSeparator()
-
-            MenuRow(
-                text: Text(rmbLocalized(.upcomingRemindersNoneFilterOption)),
-                isSelected: !userPreferences.showUpcomingReminders
-            ) {
-                userPreferences.showUpcomingReminders = false
-            }
-        }
-        .modifier(PanelContainerStyle())
-        .modifier(SubmenuHoverBehavior())
-    }
-}
-
 // MARK: - Menu Row
 
 private struct MenuRow: View {
@@ -137,30 +106,6 @@ private struct MenuRow: View {
     }
 }
 
-// MARK: - Submenu Parent Row
-
-private struct SubmenuParentRow: View {
-    let title: String
-
-    var body: some View {
-        PanelRow { isHovered in
-            HStack(spacing: 0) {
-                Text(title)
-                    .font(.system(size: 13))
-                    .lineLimit(1)
-                    .padding(.leading, 8)
-
-                Spacer()
-
-                Image(rmbSymbol: .chevronRight)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundColor(isHovered ? .white.opacity(0.8) : .secondary)
-                    .padding(.trailing, 2)
-            }
-        }
-    }
-}
-
 // MARK: - Panel Row
 
 private struct PanelRow<Content: View>: View {
@@ -183,23 +128,6 @@ private struct PanelRow<Content: View>: View {
             .onHover { hovering in
                 isHovered = hovering
             }
-    }
-}
-
-// MARK: - Submenu Hover Behavior
-
-private struct SubmenuHoverBehavior: ViewModifier {
-    var onEnter: (() -> Void)?
-
-    func body(content: Content) -> some View {
-        content.onHover { hovering in
-            if hovering {
-                FilterPanelController.shared.cancelSubmenuClose()
-                onEnter?()
-            } else {
-                FilterPanelController.shared.scheduleSubmenuClose()
-            }
-        }
     }
 }
 

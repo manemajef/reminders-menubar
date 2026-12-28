@@ -26,6 +26,10 @@
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>The App shows your calendar events next to your reminders in the Agenda. Events are never changed.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>The App shows your calendar events next to your reminders in the Agenda. Events are never changed.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © Rafael Damasceno, GNU General Public License v3.</string>
 	<key>NSPrincipalClass</key>

@@ -18,30 +18,46 @@ extension NSItemProvider {
     }
 }
 
+/// Moves a reminder dropped on the view to `day`. Without a day, the view accepts no drops.
 struct ReminderDropTargetModifier: ViewModifier {
     @EnvironmentObject private var remindersData: RemindersData
 
-    let groupKind: UpcomingReminderGroup.Kind
-    @Binding var isTargeted: Bool
+    let day: Date?
+    let rowId: String
+    /// The rows of the same day that a reminder is being dragged over.
+    @Binding var targetedRows: Set<String>
 
     func body(content: Content) -> some View {
-        if groupKind == .overdue {
-            content
-        } else {
-            content.onDrop(of: [.rmbReminderId], isTargeted: $isTargeted) { providers in
-                handleDrop(providers)
+        if let day {
+            content.onDrop(of: [.rmbReminderId], isTargeted: isTargeted) { providers in
+                handleDrop(providers, on: day)
             }
+        } else {
+            content
         }
     }
 
-    private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
+    private var isTargeted: Binding<Bool> {
+        Binding(
+            get: { targetedRows.contains(rowId) },
+            set: { isTargeted in
+                if isTargeted {
+                    targetedRows.insert(rowId)
+                } else {
+                    targetedRows.remove(rowId)
+                }
+            }
+        )
+    }
+
+    private func handleDrop(_ providers: [NSItemProvider], on day: Date) -> Bool {
         guard let provider = providers.first else { return false }
 
         _ = provider.loadDataRepresentation(forTypeIdentifier: UTType.rmbReminderId.identifier) { data, _ in
             guard let data else { return }
             let reminderId = String(bytes: data, encoding: .utf8) ?? ""
             Task { @MainActor in
-                remindersData.moveUpcomingReminder(withId: reminderId, to: groupKind)
+                remindersData.moveReminder(withId: reminderId, to: day)
             }
         }
         return true
