@@ -10,7 +10,6 @@ private enum PreferencesKeys {
     static let preferTransparentBackground = "backgroundIsTransparent"
     static let showUpcomingReminders = "showUpcomingReminders"
     static let hideUpcomingRemindersFromLists = "hideUpcomingRemindersFromLists"
-    static let upcomingRemindersInterval = "upcomingRemindersInterval"
     static let filterUpcomingRemindersByCalendar = "filterUpcomingRemindersByCalendar"
     static let menuBarCounterType = "menuBarCounterType"
     static let filterMenuBarContentByCalendar = "filterMenuBarCountByCalendar"
@@ -33,6 +32,8 @@ private enum PreferencesKeys {
     static let hideCounterWhenReminderPreviewIsShown = "hideCounterWhenReminderPreviewIsShown"
     static let menuBarReminderPreviewShowTodayReminders = "menuBarReminderPreviewShowTodayReminders"
     static let tagsFilter = "tagsFilter"
+    static let selectedMainTab = "selectedMainTab"
+    static let showCalendarEventsInAgenda = "showCalendarEventsInAgenda"
     static let showTagsBeforeCalendars = "showTagsBeforeCalendars"
     static let filterTagRemindersByCalendar = "filterTagRemindersByCalendar"
     static let completionAnimationEnabled = "completionAnimationEnabled"
@@ -112,19 +113,6 @@ class UserPreferences: ObservableObject {
                 closePopoverAfterCreatingReminder,
                 forKey: PreferencesKeys.closePopoverAfterCreatingReminder
             )
-        }
-    }
-    
-    @Published var upcomingRemindersInterval: ReminderInterval = {
-        guard let intervalData = defaults.data(forKey: PreferencesKeys.upcomingRemindersInterval),
-              let interval = try? JSONDecoder().decode(ReminderInterval.self, from: intervalData) else {
-            return .all
-        }
-        return interval
-    }() {
-        didSet {
-            let intervalData = try? JSONEncoder().encode(upcomingRemindersInterval)
-            UserPreferences.defaults.set(intervalData, forKey: PreferencesKeys.upcomingRemindersInterval)
         }
     }
     
@@ -428,6 +416,25 @@ class UserPreferences: ObservableObject {
     }() {
         didSet {
             UserPreferences.defaults.set(timeFormatIs24Hour, forKey: PreferencesKeys.timeFormatIs24Hour)
+        }
+    }
+
+    @Published var selectedMainTab: MainTab = {
+        return defaults.string(forKey: PreferencesKeys.selectedMainTab).flatMap(MainTab.init) ?? .lists
+    }() {
+        didSet {
+            UserPreferences.defaults.set(selectedMainTab.rawValue, forKey: PreferencesKeys.selectedMainTab)
+        }
+    }
+
+    @Published var showCalendarEventsInAgenda: Bool = {
+        return defaults.boolWithDefaultValueTrue(forKey: PreferencesKeys.showCalendarEventsInAgenda)
+    }() {
+        didSet {
+            UserPreferences.defaults.set(
+                showCalendarEventsInAgenda,
+                forKey: PreferencesKeys.showCalendarEventsInAgenda
+            )
         }
     }
 

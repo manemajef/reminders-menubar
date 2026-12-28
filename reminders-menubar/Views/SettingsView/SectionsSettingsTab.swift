@@ -6,14 +6,6 @@ struct SectionsSettingsTab: View {
     var body: some View {
         Form {
             SettingsSection(rmbLocalized(.upcomingRemindersSettingsLabel)) {
-                Picker(String(""), selection: $userPreferences.upcomingRemindersInterval) {
-                    ForEach(ReminderInterval.allCases, id: \.self) { interval in
-                        Text(interval.filterOption).tag(interval)
-                    }
-                }
-                .pickerStyle(.menu)
-                .labelsHidden()
-
                 Toggle(
                     rmbLocalized(.showUpcomingRemindersSettingsOption),
                     isOn: $userPreferences.showUpcomingReminders
@@ -35,6 +27,15 @@ struct SectionsSettingsTab: View {
                         Image(rmbSymbol: .filterCircle)
                     }
                 }
+            }
+
+            SettingsDivider()
+
+            SettingsSection(rmbLocalized(.agendaSettingsLabel)) {
+                Toggle(
+                    rmbLocalized(.agendaShowCalendarEventsOption),
+                    isOn: $userPreferences.showCalendarEventsInAgenda
+                )
             }
 
             SettingsDivider()

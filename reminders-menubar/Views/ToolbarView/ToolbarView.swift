@@ -2,11 +2,17 @@ import SwiftUI
 
 struct ToolbarView: View {
     @EnvironmentObject var remindersData: RemindersData
+    @ObservedObject private var userPreferences = UserPreferences.shared
 
     var body: some View {
         HStack(spacing: 4) {
-            CreateReminderButton()
-                .disabled(remindersData.availableCalendars.isEmpty)
+            MainTabPicker()
+
+            // NOTE: The agenda has its own field for new reminders.
+            if userPreferences.selectedMainTab == .lists {
+                CreateReminderButton()
+                    .disabled(remindersData.availableCalendars.isEmpty)
+            }
 
             Spacer()
             

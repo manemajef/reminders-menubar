@@ -67,14 +67,34 @@ extension Date {
         return dateDescription(withTime: showTimeDescription, relativeFormatting: false)
     }
 
-    var agendaDayDescription: String {
-        let daysFromToday = Calendar.current.daysBetween(Date(), and: self)
-        if daysFromToday == 0 || daysFromToday == 1 {
-            return relativeDateDescription(withTime: false)
-        }
+    var timeDescription: String {
+        formatted(template: "jm")
+    }
 
+    var monthDescription: String {
+        formatted(template: "MMMMy")
+    }
+
+    /// "Today", "Tomorrow" or the name of the weekday.
+    var agendaDayTitle: String {
+        isTodayOrTomorrow ? relativeDateDescription(withTime: false) : formatted(template: "EEEE")
+    }
+
+    /// The date that goes next to `agendaDayTitle`.
+    var agendaDaySubtitle: String {
+        if isTodayOrTomorrow {
+            return formatted(template: "EEEdMMM")
+        }
+        let isFarAway = abs(Calendar.current.daysBetween(Date(), and: self)) > 300
+        return formatted(template: isFarAway ? "dMMMy" : "dMMM")
+    }
+
+    private var isTodayOrTomorrow: Bool {
+        isToday || Calendar.current.isDateInTomorrow(self)
+    }
+
+    func formatted(template: String) -> String {
         let locale = rmbDateTimeFormattedLocale()
-        let template = isThisYear ? "EEEdMMM" : "EEEdMMMy"
         let dateFormatter = DateFormatter()
         dateFormatter.locale = locale
         dateFormatter.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: locale)

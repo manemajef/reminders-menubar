@@ -10,6 +10,8 @@ struct ReminderItemView: View {
 
     var reminderItem: ReminderItem
     var showCalendarTitle = false
+    /// Leaves out the day, for reminders listed under the day they are due.
+    var showsOnlyTime = false
 
     @State private var reminderItemIsHovered = false
     @State private var showingEditPopover = false
@@ -19,6 +21,17 @@ struct ReminderItemView: View {
     @State private var dateInvalidation = Date()
     @State private var dueDateExpirationCancellable: AnyCancellable?
     @State private var copiedToastDismissWork: DispatchWorkItem?
+
+    private var dateDescription: String? {
+        let reminder = reminderItem.reminder
+        guard showsOnlyTime, let dueDate = reminder.dueDateComponents?.date else {
+            return reminder.relativeDateDescription
+        }
+        if reminder.hasTime {
+            return dueDate.timeDescription
+        }
+        return reminder.hasRecurrenceRules ? rmbLocalized(.agendaAllDay) : nil
+    }
 
     var body: some View {
         if reminderItem.reminder.calendar == nil {
@@ -49,7 +62,7 @@ struct ReminderItemView: View {
                     ReminderTagsView(tagNames: reminderItem.reminder.ekTags.map(\.name))
                 }
 
-                if let dateDescription = reminderItem.reminder.relativeDateDescription {
+                if let dateDescription {
                     let isUrgent: Bool = {
                         if #available(macOS 26, *) {
                             return reminderItem.reminder.isUrgent
@@ -84,7 +97,7 @@ struct ReminderItemView: View {
                     }
                 }
 
-                let hasDueDate = reminderItem.reminder.relativeDateDescription != nil
+                let hasDueDate = dateDescription != nil
                 if showCalendarTitle && !hasDueDate {
                     HStack {
                         Spacer()
@@ -107,6 +120,7 @@ struct ReminderItemView: View {
                 showingEditPopover = true
             })
         }
+        .onDrag { NSItemProvider(reminderId: reminderItem.id) }
         .onHover { isHovered in
             reminderItemIsHovered = isHovered
             if isHovered {

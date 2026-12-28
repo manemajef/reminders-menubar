@@ -11,6 +11,7 @@
 		71059DAB25CA5244001F3063 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71059DAA25CA5244001F3063 /* AppDelegate.swift */; };
 		71059DE125CA5C86001F3063 /* Reminders MenuBar Launcher.app in CopyFiles */ = {isa = PBXBuildFile; fileRef = 71059DA825CA5244001F3063 /* Reminders MenuBar Launcher.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		710980D22600419F001F69B2 /* UpcomingRemindersContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710980D12600419F001F69B2 /* UpcomingRemindersContent.swift */; };
+		71DA7A030007000100000002 /* DaySectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030007000100000001 /* DaySectionHeader.swift */; };
 		71DA7A023001000100000002 /* ReminderDragAndDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A023001000100000001 /* ReminderDragAndDrop.swift */; };
 		71103A5A304C968400E4CEC2 /* PlaceholderNSTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71103A59304C967F00E4CEC2 /* PlaceholderNSTextView.swift */; };
 		7113A2822F724A7500474582 /* CreateReminderButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7113A2812F724A7500474582 /* CreateReminderButton.swift */; };
@@ -21,6 +22,12 @@
 		71217BA82F8C8BEB00E5FEB4 /* AppStoreUpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71217BA72F8C8BEB00E5FEB4 /* AppStoreUpdateController.swift */; };
 		712C32B424BF939100AC75E2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 712C32B324BF939100AC75E2 /* AppDelegate.swift */; };
 		712C32B624BF939100AC75E2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 712C32B524BF939100AC75E2 /* ContentView.swift */; };
+		71DA7A03000D000100000002 /* AgendaReminderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000D000100000001 /* AgendaReminderRow.swift */; };
+		71DA7A03000C000100000002 /* AgendaEntryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000C000100000001 /* AgendaEntryRow.swift */; };
+		71DA7A03000B000100000002 /* AgendaDaySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000B000100000001 /* AgendaDaySection.swift */; };
+		71DA7A03000A000100000002 /* AgendaQuickAddField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A03000A000100000001 /* AgendaQuickAddField.swift */; };
+		71DA7A030009000100000002 /* AgendaWeekStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030009000100000001 /* AgendaWeekStrip.swift */; };
+		71DA7A030008000100000002 /* AgendaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030008000100000001 /* AgendaView.swift */; };
 		712C32B824BF939200AC75E2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 712C32B724BF939200AC75E2 /* Assets.xcassets */; };
 		712C32BB24BF939200AC75E2 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 712C32BA24BF939200AC75E2 /* Preview Assets.xcassets */; };
 		712C836229E6635200BF6C24 /* RmbMenuBarCounterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 712C836129E6635200BF6C24 /* RmbMenuBarCounterType.swift */; };
@@ -83,13 +90,19 @@
 		71B4AD6525B9118200214219 /* NoFilterSelectedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B4AD6425B9118200214219 /* NoFilterSelectedView.swift */; };
 		71B4AD6625B9118000214219 /* NoReminderItemsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B4AD6525B9118000214219 /* NoReminderItemsView.swift */; };
 		71B6D1FB24C6511000E66EDB /* ToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B6D1FA24C6511000E66EDB /* ToolbarView.swift */; };
+		71DA7A030006000100000002 /* MainTabPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030006000100000001 /* MainTabPicker.swift */; };
 		71C0B0022F70A00100000001 /* ReminderDateTimeEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0B0012F70A00100000001 /* ReminderDateTimeEditView.swift */; };
 		71C0B0042F70A00200000002 /* ReminderPriorityEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0B0032F70A00200000002 /* ReminderPriorityEditView.swift */; };
 		71C0B0062F70A00300000003 /* ReminderListEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0B0052F70A00300000003 /* ReminderListEditView.swift */; };
 		71C0B0082F70A00400000004 /* ReminderRecurrenceEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0B0072F70A00400000004 /* ReminderRecurrenceEditView.swift */; };
 		71C0B00A2F70A00500000005 /* ReminderFlagUrgentEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0B0092F70A00500000005 /* ReminderFlagUrgentEditView.swift */; };
 		71C0D002E1700002A8000002 /* MenuBarPreviewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C0D001E1700001A8000001 /* MenuBarPreviewService.swift */; };
+		71DA7A030004000100000002 /* CalendarEventsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030004000100000001 /* CalendarEventsService.swift */; };
 		71C7A1002FABC00100000002 /* ReminderItemTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71C7A1002FABC00100000001 /* ReminderItemTree.swift */; };
+		71DA7A030003000100000002 /* AgendaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030003000100000001 /* AgendaModel.swift */; };
+		71DA7A030002000100000002 /* AgendaDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030002000100000001 /* AgendaDay.swift */; };
+		71DA7A030001000100000002 /* AgendaEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030001000100000001 /* AgendaEvent.swift */; };
+		71DA7A030000000100000002 /* MainTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030000000100000001 /* MainTab.swift */; };
 		71DA7A013001000100000002 /* UpcomingReminderGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A013001000100000001 /* UpcomingReminderGroup.swift */; };
 		71CAF8432A3444EA003160FF /* CalendarParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CAF8422A3444EA003160FF /* CalendarParser.swift */; };
 		71CC00022FA6000200000001 /* CopyShortcutCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CC00012FA6000100000001 /* CopyShortcutCoordinator.swift */; };
@@ -149,6 +162,7 @@
 		71D0C0A03010000000000B01 /* MockReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A01 /* MockReminders.swift */; };
 		71D0C0A03010000000000B02 /* MockReminders+Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A02 /* MockReminders+Sample.swift */; };
 		71D0C0A03010000000000B03 /* MockEventStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A03 /* MockEventStore.swift */; };
+		71DA7A030005000100000002 /* MockAgendaEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DA7A030005000100000001 /* MockAgendaEvents.swift */; };
 		71D0C0A03010000000000B04 /* PreviewEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D0C0A03010000000000A04 /* PreviewEnvironment.swift */; };
 /* End PBXBuildFile section */
 
@@ -172,6 +186,7 @@
 		71059DB625CA5245001F3063 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		71059DB725CA5245001F3063 /* reminders_menubar_launcher.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = reminders_menubar_launcher.entitlements; sourceTree = "<group>"; };
 		710980D12600419F001F69B2 /* UpcomingRemindersContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingRemindersContent.swift; sourceTree = "<group>"; };
+		71DA7A030007000100000001 /* DaySectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySectionHeader.swift; sourceTree = "<group>"; };
 		71DA7A023001000100000001 /* ReminderDragAndDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderDragAndDrop.swift; sourceTree = "<group>"; };
 		71103A59304C967F00E4CEC2 /* PlaceholderNSTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderNSTextView.swift; sourceTree = "<group>"; };
 		7113A2812F724A7500474582 /* CreateReminderButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateReminderButton.swift; sourceTree = "<group>"; };
@@ -183,6 +198,12 @@
 		712C32B024BF939100AC75E2 /* Reminders MenuBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Reminders MenuBar.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		712C32B324BF939100AC75E2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		712C32B524BF939100AC75E2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		71DA7A03000D000100000001 /* AgendaReminderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaReminderRow.swift; path = AgendaView/AgendaReminderRow.swift; sourceTree = "<group>"; };
+		71DA7A03000C000100000001 /* AgendaEntryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaEntryRow.swift; path = AgendaView/AgendaEntryRow.swift; sourceTree = "<group>"; };
+		71DA7A03000B000100000001 /* AgendaDaySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaDaySection.swift; path = AgendaView/AgendaDaySection.swift; sourceTree = "<group>"; };
+		71DA7A03000A000100000001 /* AgendaQuickAddField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaQuickAddField.swift; path = AgendaView/AgendaQuickAddField.swift; sourceTree = "<group>"; };
+		71DA7A030009000100000001 /* AgendaWeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaWeekStrip.swift; path = AgendaView/AgendaWeekStrip.swift; sourceTree = "<group>"; };
+		71DA7A030008000100000001 /* AgendaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaView.swift; path = AgendaView/AgendaView.swift; sourceTree = "<group>"; };
 		712C32B724BF939200AC75E2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		712C32BA24BF939200AC75E2 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		712C32BF24BF939200AC75E2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -245,13 +266,19 @@
 		71B4AD6425B9118200214219 /* NoFilterSelectedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoFilterSelectedView.swift; sourceTree = "<group>"; };
 		71B4AD6525B9118000214219 /* NoReminderItemsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoReminderItemsView.swift; sourceTree = "<group>"; };
 		71B6D1FA24C6511000E66EDB /* ToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarView.swift; sourceTree = "<group>"; };
+		71DA7A030006000100000001 /* MainTabPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabPicker.swift; sourceTree = "<group>"; };
 		71C0B0012F70A00100000001 /* ReminderDateTimeEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderDateTimeEditView.swift; sourceTree = "<group>"; };
 		71C0B0032F70A00200000002 /* ReminderPriorityEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPriorityEditView.swift; sourceTree = "<group>"; };
 		71C0B0052F70A00300000003 /* ReminderListEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderListEditView.swift; sourceTree = "<group>"; };
 		71C0B0072F70A00400000004 /* ReminderRecurrenceEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderRecurrenceEditView.swift; sourceTree = "<group>"; };
 		71C0B0092F70A00500000005 /* ReminderFlagUrgentEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderFlagUrgentEditView.swift; sourceTree = "<group>"; };
 		71C0D001E1700001A8000001 /* MenuBarPreviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPreviewService.swift; sourceTree = "<group>"; };
+		71DA7A030004000100000001 /* CalendarEventsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEventsService.swift; sourceTree = "<group>"; };
 		71C7A1002FABC00100000001 /* ReminderItemTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderItemTree.swift; sourceTree = "<group>"; };
+		71DA7A030003000100000001 /* AgendaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaModel.swift; path = Agenda/AgendaModel.swift; sourceTree = "<group>"; };
+		71DA7A030002000100000001 /* AgendaDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaDay.swift; path = Agenda/AgendaDay.swift; sourceTree = "<group>"; };
+		71DA7A030001000100000001 /* AgendaEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgendaEvent.swift; path = Agenda/AgendaEvent.swift; sourceTree = "<group>"; };
+		71DA7A030000000100000001 /* MainTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTab.swift; sourceTree = "<group>"; };
 		71DA7A013001000100000001 /* UpcomingReminderGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingReminderGroup.swift; sourceTree = "<group>"; };
 		71CAF8422A3444EA003160FF /* CalendarParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarParser.swift; sourceTree = "<group>"; };
 		71CC00012FA6000100000001 /* CopyShortcutCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyShortcutCoordinator.swift; sourceTree = "<group>"; };
@@ -311,6 +338,7 @@
 		71D0C0A03010000000000A01 /* MockReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockReminders.swift; sourceTree = "<group>"; };
 		71D0C0A03010000000000A02 /* MockReminders+Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockReminders+Sample.swift"; sourceTree = "<group>"; };
 		71D0C0A03010000000000A03 /* MockEventStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockEventStore.swift; sourceTree = "<group>"; };
+		71DA7A030005000100000001 /* MockAgendaEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAgendaEvents.swift; sourceTree = "<group>"; };
 		71D0C0A03010000000000A04 /* PreviewEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewEnvironment.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -372,6 +400,12 @@
 				7113A2802F6FB05800474582 /* ReminderEditView */,
 				71C4AC132F7B821D0045A8BA /* EmptyStates */,
 				712C32B524BF939100AC75E2 /* ContentView.swift */,
+				71DA7A03000D000100000001 /* AgendaReminderRow.swift */,
+				71DA7A03000C000100000001 /* AgendaEntryRow.swift */,
+				71DA7A03000B000100000001 /* AgendaDaySection.swift */,
+				71DA7A03000A000100000001 /* AgendaQuickAddField.swift */,
+				71DA7A030009000100000001 /* AgendaWeekStrip.swift */,
+				71DA7A030008000100000001 /* AgendaView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -391,6 +425,7 @@
 				715B4DD428D56FE5008C6683 /* KeyboardShortcutService.swift */,
 				71D2624C2F5A1B0000C8A33E /* RightClickMenuHelper.swift */,
 				71C0D001E1700001A8000001 /* MenuBarPreviewService.swift */,
+				71DA7A030004000100000001 /* CalendarEventsService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -470,6 +505,7 @@
 				71D0C0A03010000000000A01 /* MockReminders.swift */,
 				71D0C0A03010000000000A02 /* MockReminders+Sample.swift */,
 				71D0C0A03010000000000A03 /* MockEventStore.swift */,
+				71DA7A030005000100000001 /* MockAgendaEvents.swift */,
 				71D0C0A03010000000000A04 /* PreviewEnvironment.swift */,
 			);
 			path = Mocks;
@@ -489,6 +525,10 @@
 				71RL00002FA9000100000001 /* ReminderList */,
 				716CAFEF2AC28E5500EEB1DB /* ReminderItem.swift */,
 				71C7A1002FABC00100000001 /* ReminderItemTree.swift */,
+				71DA7A030003000100000001 /* AgendaModel.swift */,
+				71DA7A030002000100000001 /* AgendaDay.swift */,
+				71DA7A030001000100000001 /* AgendaEvent.swift */,
+				71DA7A030000000100000001 /* MainTab.swift */,
 				71DA7A013001000100000001 /* UpcomingReminderGroup.swift */,
 				7172A74724C776E6001F96F1 /* RemindersData.swift */,
 				7102422F25F55D5600451D15 /* ReminderInterval.swift */,
@@ -512,6 +552,7 @@
 			isa = PBXGroup;
 			children = (
 				71B6D1FA24C6511000E66EDB /* ToolbarView.swift */,
+				71DA7A030006000100000001 /* MainTabPicker.swift */,
 				713D911D2F5DF816001B921E /* ToolbarButtonModifier.swift */,
 				713D911F2F5DF830001B921E /* ToolbarButtonLabel.swift */,
 				715B4DD628D59BF2008C6683 /* FilterReminderListButton.swift */,
@@ -584,6 +625,7 @@
 			isa = PBXGroup;
 			children = (
 				710980D12600419F001F69B2 /* UpcomingRemindersContent.swift */,
+				71DA7A030007000100000001 /* DaySectionHeader.swift */,
 				71DA7A023001000100000001 /* ReminderDragAndDrop.swift */,
 			);
 			path = UpcomingRemindersView;
@@ -860,14 +902,17 @@
 				71FP00032FA9000100000001 /* FilterPanelContentView.swift in Sources */,
 				71217B9F2F8C4D7F00E5FEB4 /* SparkleUpdateController.swift in Sources */,
 				71B6D1FB24C6511000E66EDB /* ToolbarView.swift in Sources */,
+				71DA7A030006000100000002 /* MainTabPicker.swift in Sources */,
 				71A8B2752FD6540700778996 /* RmbSymbol.swift in Sources */,
 				712C836229E6635200BF6C24 /* RmbMenuBarCounterType.swift in Sources */,
 				7152F511D9CB8F68D9D9B034 /* RmbMenuBarPreviewTimeAhead.swift in Sources */,
 				71C0D002E1700002A8000002 /* MenuBarPreviewService.swift in Sources */,
+				71DA7A030004000100000002 /* CalendarEventsService.swift in Sources */,
 				71F47851300DBB020068C16D /* UrgentParser.swift in Sources */,
 				71A000012F61000100000001 /* RmbSortingOrder.swift in Sources */,
 				71A0823293046B8C43603367 /* RmbKeyCode.swift in Sources */,
 				710980D22600419F001F69B2 /* UpcomingRemindersContent.swift in Sources */,
+				71DA7A030007000100000002 /* DaySectionHeader.swift in Sources */,
 				71DA7A023001000100000002 /* ReminderDragAndDrop.swift in Sources */,
 				713F234524C130D400FF0BEC /* CalendarReminderList.swift in Sources */,
 				71TA00012FA8000100000001 /* TagReminderList.swift in Sources */,
@@ -879,6 +924,12 @@
 				71D262502F5B8A0000C8A33E /* CopySettingsTab.swift in Sources */,
 				71D262472F57D51C0073C0FD /* AboutSettingsTab.swift in Sources */,
 				712C32B624BF939100AC75E2 /* ContentView.swift in Sources */,
+				71DA7A03000D000100000002 /* AgendaReminderRow.swift in Sources */,
+				71DA7A03000C000100000002 /* AgendaEntryRow.swift in Sources */,
+				71DA7A03000B000100000002 /* AgendaDaySection.swift in Sources */,
+				71DA7A03000A000100000002 /* AgendaQuickAddField.swift in Sources */,
+				71DA7A030009000100000002 /* AgendaWeekStrip.swift in Sources */,
+				71DA7A030008000100000002 /* AgendaView.swift in Sources */,
 				71A6583A2908B0DD006F3A50 /* ReminderEditView.swift in Sources */,
 				71C0B0022F70A00100000001 /* ReminderDateTimeEditView.swift in Sources */,
 				71C0B0042F70A00200000002 /* ReminderPriorityEditView.swift in Sources */,
@@ -901,6 +952,7 @@
 				71D0C0A03010000000000B01 /* MockReminders.swift in Sources */,
 				71D0C0A03010000000000B02 /* MockReminders+Sample.swift in Sources */,
 				71D0C0A03010000000000B03 /* MockEventStore.swift in Sources */,
+				71DA7A030005000100000002 /* MockAgendaEvents.swift in Sources */,
 				71D0C0A03010000000000B04 /* PreviewEnvironment.swift in Sources */,
 				71EE0001308A000100000001 /* ReminderExternalLinks.swift in Sources */,
 				71TAG001FA50000100000001 /* Tag.swift in Sources */,
@@ -913,6 +965,10 @@
 				71D2624D2F5A1B0200C8A33E /* LaunchAtLoginService.swift in Sources */,
 				716CAFF02AC28E5500EEB1DB /* ReminderItem.swift in Sources */,
 				71C7A1002FABC00100000002 /* ReminderItemTree.swift in Sources */,
+				71DA7A030003000100000002 /* AgendaModel.swift in Sources */,
+				71DA7A030002000100000002 /* AgendaDay.swift in Sources */,
+				71DA7A030001000100000002 /* AgendaEvent.swift in Sources */,
+				71DA7A030000000100000002 /* MainTab.swift in Sources */,
 				71DA7A013001000100000002 /* UpcomingReminderGroup.swift in Sources */,
 				71B0CA022FA4000100000C01 /* CopyProperty.swift in Sources */,
 				71D2623C2F57935F0073C0FD /* SettingsView.swift in Sources */,
