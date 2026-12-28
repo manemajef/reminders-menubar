@@ -154,7 +154,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a reminder, or just start typing"
+            "value" : "Type to add a reminder"
           }
         }
       }

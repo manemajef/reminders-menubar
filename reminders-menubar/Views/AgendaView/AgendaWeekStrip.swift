@@ -81,9 +81,12 @@ struct AgendaWeekStrip: View {
 
     /// Filled marks are events and rings are reminders, as in the list below.
     private func dots(for day: Date) -> some View {
-        let eventColors = AgendaDay(day: day, events: model.events, reminders: []).entries.compactMap { entry in
-            if case .event(let event) = entry.content { return event.color }
-            return nil
+        let eventEntries = AgendaDay(day: day, events: model.events, reminders: []).entries
+        let eventColors = eventEntries.compactMap { entry -> Color? in
+            guard case .event(let event) = entry.content else {
+                return nil
+            }
+            return event.color
         }
         let reminderColors = reminders
             .filter { $0.reminder.dueDateComponents?.date?.isSameDay(as: day) ?? false }

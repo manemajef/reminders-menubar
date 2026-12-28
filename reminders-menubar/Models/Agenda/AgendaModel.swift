@@ -108,6 +108,11 @@ final class AgendaModel: ObservableObject {
             newDraft.setIsAutoSuggestingTodayForCreation()
         }
         draft = newDraft
+        if keepsFocus {
+            // Takes the old field out of use right away. Keys typed before the new field is ready are
+            // collected by `NewReminderTypingCoordinator` instead of being added to the old text.
+            NSApp.currentEvent?.window?.makeFirstResponder(nil)
+        }
         focusTrigger = keepsFocus ? UUID() : nil
         draftFieldId = UUID()
     }

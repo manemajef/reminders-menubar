@@ -41,7 +41,8 @@ struct AgendaQuickAddField: View {
         .padding(.top, 2)
         .padding(.bottom, 8)
         .onAppear {
-            if model.draft.calendar == nil {
+            // The list for new reminders may have changed since the agenda was last visible.
+            if !model.hasDraftText {
                 model.resetDraft(savingTo: remindersData.calendarForSaving, keepsFocus: false)
             }
             focusIfTyping()

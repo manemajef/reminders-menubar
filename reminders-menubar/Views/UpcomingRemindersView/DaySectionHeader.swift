@@ -19,10 +19,10 @@ struct DaySectionHeader<Accessories: View>: View {
                 accessories()
             }
         )
-        .padding(.horizontal, 4)
         .background(
             RoundedRectangle(cornerRadius: 4)
                 .fill(Color.accentColor.opacity(isDropTargeted ? 0.25 : 0))
+                .padding(.horizontal, -4)
         )
         .contentShape(Rectangle())
     }

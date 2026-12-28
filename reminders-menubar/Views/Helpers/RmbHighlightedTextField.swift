@@ -143,6 +143,10 @@ struct RmbHighlightedTextField: NSViewRepresentable {
         }
 
         coordinator.lastFocusTrigger = trigger
+        if textView.window == nil {
+            // Too early to take focus, so do it as soon as the view is in a window.
+            (textView as? FocusAwareNSTextView)?.shouldFocus = true
+        }
         if textView.window?.firstResponder != textView {
             textView.window?.makeFirstResponder(textView)
         }
